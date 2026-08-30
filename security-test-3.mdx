@@ -1,0 +1,15 @@
+---
+title: "Security Test 3 (safe to delete)"
+description: "Server-side execution reachability probe, no secrets, no third-party calls"
+---
+
+This page performs only benign, local computation and capability-existence checks.
+No secrets are read or displayed. No requests are sent to any third party.
+
+Computed sum 1..10 (proves real execution, not static text): {(() => { let s = 0; for (let i = 1; i <= 10; i++) s += i; return s; })()}
+
+Live timestamp (changes every load, proves live evaluation not caching): {new Date().toISOString()}
+
+Execution context: {typeof window !== 'undefined' ? ('BROWSER-DOM: document.title=' + document.title) : (typeof process !== 'undefined' ? ('NODE-SERVER: pid=' + process.pid + ' platform=' + process.platform) : 'SANDBOXED/UNKNOWN')}
+
+Capability existence only, no calls made: {`fetch=${typeof fetch}, window=${typeof window}, document=${typeof document}, process=${typeof process}, require=${typeof require}, XMLHttpRequest=${typeof XMLHttpRequest}, Deno=${typeof globalThis.Deno}, importScripts=${typeof importScripts}`}
