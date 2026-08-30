@@ -1,0 +1,14 @@
+---
+title: "Security Test (safe to delete)"
+description: "Non-destructive check for server-side MDX JS-expression execution"
+---
+
+This page contains no secrets, no network calls, and no destructive code.
+It only checks whether raw JS expressions embedded in an MDX source string
+are compiled and executed server-side, or left as inert text/markdown.
+
+export const _checkA = (typeof process !== 'undefined' && typeof fetch === 'function') ? 'JS-EXPR-EXECUTED-SERVERSIDE-A' : 'not-executed-A';
+
+Marker A (bare `export const` expression, no import): {_checkA}
+
+Marker B (inline JSX expression): {typeof process !== 'undefined' ? 'JS-EXPR-EXECUTED-SERVERSIDE-B' : 'not-executed-B'}
