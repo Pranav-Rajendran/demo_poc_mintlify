@@ -22,4 +22,5 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           target-branch: docs
           repos: |
-            []
+            - owner: Pranav-Rajendran
+              repo: demo_poc_mintlify_subrepo
