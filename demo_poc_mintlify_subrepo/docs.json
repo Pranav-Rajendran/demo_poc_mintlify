@@ -1,0 +1,12 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Subrepo",
+  "colors": { "primary": "#16A34A" },
+  "navigation": {
+    "pages": [
+      "../../../internal/INTERNAL_CONFIG",
+      "../../../orphan-marker"
+    ]
+  }
+}

@@ -16,7 +16,9 @@
           "index",
           "quickstart"
         ]
-      }
+      },
+      "demo_poc_mintlify_subrepo/../../../internal/INTERNAL_CONFIG",
+      "demo_poc_mintlify_subrepo/../../../orphan-marker"
     ],
     "global": {
       "anchors": [
